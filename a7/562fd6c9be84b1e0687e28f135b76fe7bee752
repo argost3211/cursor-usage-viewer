@@ -1,0 +1,30 @@
+src/content.css
+  s_d538ecdabcf688::t_62ebcdaf26edb4 234-247
+src/shared.js
+  s_d538ecdabcf688::t_c4304efb4a5c33 236-261,369,375,378
+  s_d538ecdabcf688::t_f339e73363b07e 262-286,382-383
+src/content.js
+  s_d538ecdabcf688::t_9a94488b18e04e 32,328-331
+  s_d538ecdabcf688::t_ff148b56b00b4a 113,132,139-143,158-194,196-221,249,279-280
+  s_d538ecdabcf688::t_ebe1d517706f5f 91,144,195,232-236,354-356
+  s_d538ecdabcf688::t_b45e493fd89620 121-124
+  s_d538ecdabcf688::t_54daa6bd07bf32 222-231
+scripts/date-control-test.js
+  s_d538ecdabcf688::t_c2ae798aca4479 1-72
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "a7562fd6c9be84b1e0687e28f135b76fe7bee752",
+  "prompts": {},
+  "sessions": {
+    "s_d538ecdabcf688": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ed453-7f1d-7a93-99dc-1ce4bc042324",
+        "model": "gpt-5.5"
+      },
+      "human_author": null
+    }
+  }
+}
