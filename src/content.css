@@ -1,0 +1,261 @@
+#cursor-usage-viewer-root {
+  color-scheme: light;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  position: fixed;
+  right: 18px;
+  top: 18px;
+  z-index: 2147483647;
+}
+
+.cuv-panel {
+  background: #fbfbf8;
+  border: 1px solid rgba(36, 38, 31, 0.14);
+  border-radius: 8px;
+  box-shadow: 0 18px 60px rgba(20, 22, 16, 0.22);
+  color: #191b16;
+  display: grid;
+  gap: 12px;
+  max-height: min(760px, calc(100vh - 36px));
+  overflow: auto;
+  padding: 14px;
+  width: min(620px, calc(100vw - 36px));
+}
+
+.cuv-header {
+  align-items: start;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.cuv-title {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.cuv-subtitle {
+  color: #676c60;
+  font-size: 12px;
+  line-height: 1.35;
+  margin: 4px 0 0;
+}
+
+.cuv-close {
+  align-items: center;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #676c60;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 20px;
+  height: 30px;
+  justify-content: center;
+  line-height: 1;
+  padding: 0;
+  width: 30px;
+}
+
+.cuv-close:hover {
+  background: #eeeee8;
+  color: #191b16;
+}
+
+.cuv-controls {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.cuv-field {
+  display: grid;
+  gap: 4px;
+}
+
+.cuv-field label {
+  color: #6b6f64;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.cuv-field input {
+  background: #ffffff;
+  border: 1px solid #d8d9d1;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #191b16;
+  font: inherit;
+  font-size: 12px;
+  height: 32px;
+  min-width: 0;
+  padding: 5px 7px;
+  width: 100%;
+}
+
+.cuv-field-wide {
+  grid-column: span 2;
+}
+
+.cuv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.cuv-button {
+  background: #252820;
+  border: 1px solid #252820;
+  border-radius: 6px;
+  color: #ffffff;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  min-height: 32px;
+  padding: 7px 10px;
+}
+
+.cuv-button:hover {
+  filter: brightness(0.95);
+}
+
+.cuv-button:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.cuv-button-secondary {
+  background: #ffffff;
+  border-color: #d4d6cc;
+  color: #252820;
+}
+
+.cuv-quick {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.cuv-chip {
+  background: #f0f1ea;
+  border: 1px solid #daddd2;
+  border-radius: 999px;
+  color: #373b32;
+  cursor: pointer;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  min-height: 26px;
+  padding: 4px 8px;
+}
+
+.cuv-summary {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.cuv-metric {
+  background: #ffffff;
+  border: 1px solid #e0e1d9;
+  border-radius: 8px;
+  min-width: 0;
+  padding: 10px;
+}
+
+.cuv-metric-label {
+  color: #6b6f64;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.cuv-metric-value {
+  color: #191b16;
+  font-size: 18px;
+  font-weight: 760;
+  line-height: 1.15;
+}
+
+.cuv-table-wrap {
+  border: 1px solid #dedfd8;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cuv-table {
+  border-collapse: collapse;
+  font-size: 12px;
+  width: 100%;
+}
+
+.cuv-table th,
+.cuv-table td {
+  border-bottom: 1px solid #ecede7;
+  padding: 8px 9px;
+  text-align: right;
+  vertical-align: middle;
+}
+
+.cuv-table th {
+  background: #f1f2ec;
+  color: #5b6055;
+  font-size: 11px;
+  font-weight: 760;
+}
+
+.cuv-table td:first-child,
+.cuv-table th:first-child {
+  text-align: left;
+}
+
+.cuv-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.cuv-model {
+  color: #1c1f19;
+  font-weight: 700;
+  max-width: 230px;
+  overflow-wrap: anywhere;
+}
+
+.cuv-status {
+  color: #64695d;
+  font-size: 12px;
+  line-height: 1.35;
+  min-height: 16px;
+}
+
+.cuv-status[data-tone="error"] {
+  color: #a13d2d;
+}
+
+.cuv-status[data-tone="success"] {
+  color: #1f7a4a;
+}
+
+@media (max-width: 680px) {
+  #cursor-usage-viewer-root {
+    left: 10px;
+    right: 10px;
+    top: 10px;
+  }
+
+  .cuv-panel {
+    width: auto;
+  }
+
+  .cuv-controls,
+  .cuv-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .cuv-field-wide {
+    grid-column: auto;
+  }
+}
