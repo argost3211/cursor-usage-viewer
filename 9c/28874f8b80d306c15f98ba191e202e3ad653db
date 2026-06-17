@@ -1,0 +1,58 @@
+README.md
+  h_9ef821bd07c2df 12
+  s_689c8ab1abf813::t_52077334a354e9 19
+  s_ac9d798086f8e6::t_9e4179a12f918a 5-6,23-40
+src/popup.css
+  s_ac9d798086f8e6::t_1e1675340c9952 19-30
+src/content.js
+  s_689c8ab1abf813::t_708a5aaff2a351 7-10
+popup.js
+  s_689c8ab1abf813::t_708a5aaff2a351 10-13,19,23-43,66
+manifest.json
+  s_ac9d798086f8e6::t_1e1675340c9952 4,8-13,16-21
+  s_689c8ab1abf813::t_708a5aaff2a351 7,23
+scripts/package-store.mjs
+  s_ac9d798086f8e6::t_1e1675340c9952 1,3,5,7-11,13-30
+  s_689c8ab1abf813::t_965396bb284dfe 2,12
+  s_ac9d798086f8e6::t_9e4179a12f918a 4,6
+STORE_LISTING.md
+  s_ac9d798086f8e6::t_1e1675340c9952 1-12,14-26,28-56
+  s_689c8ab1abf813::t_52077334a354e9 13,27
+popup.html
+  s_ac9d798086f8e6::t_1e1675340c9952 12-16
+.gitignore
+  s_ac9d798086f8e6::t_1e1675340c9952 1
+scripts/generate-store-assets.mjs
+  s_ac9d798086f8e6::t_1e1675340c9952 1-2,4-5,7-251,255-270,272-275,277-280,282-285,287-313,315-323
+  s_ac9d798086f8e6::t_9e4179a12f918a 3,6
+  s_ac9d798086f8e6::t_73f26fa897bfcc 252-254,271,276,281,286,314
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "9c28874f8b80d306c15f98ba191e202e3ad653db",
+  "prompts": {},
+  "humans": {
+    "h_9ef821bd07c2df": {
+      "author": "Denis Popov <de.popov@luchi.ru>"
+    }
+  },
+  "sessions": {
+    "s_689c8ab1abf813": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ed5bf-bf5f-7de2-8dae-8d714f76c9a1",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Denis Popov <de.popov@luchi.ru>"
+    },
+    "s_ac9d798086f8e6": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ed585-a080-7472-b351-e93709c9b089",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Denis Popov <de.popov@luchi.ru>"
+    }
+  }
+}
