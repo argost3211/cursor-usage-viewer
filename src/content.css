@@ -231,6 +231,20 @@
   min-height: 16px;
 }
 
+.cuv-footer {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.cuv-cache {
+  color: #64695d;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
 .cuv-status[data-tone="error"] {
   color: #a13d2d;
 }

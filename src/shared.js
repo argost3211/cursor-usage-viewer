@@ -233,6 +233,57 @@
     return { start, end };
   }
 
+  function isCompleteDateInput(value) {
+    return /^\d{4}-\d{2}-\d{2}$/.test(String(value || ""));
+  }
+
+  function clampDateInputValue(value, minValue, maxValue) {
+    if (!isCompleteDateInput(value)) {
+      return value || "";
+    }
+    if (minValue && value < minValue) {
+      return minValue;
+    }
+    if (maxValue && value > maxValue) {
+      return maxValue;
+    }
+    return value;
+  }
+
+  function normalizeDateRangeValues(startValue, endValue, minValue, maxValue) {
+    let start = clampDateInputValue(startValue, minValue, maxValue);
+    let end = clampDateInputValue(endValue, minValue, maxValue);
+    if (isCompleteDateInput(start) && isCompleteDateInput(end) && start > end) {
+      start = end;
+    }
+    return { start, end };
+  }
+
+  function resolveDateRangeControls(options = {}) {
+    const {
+      startValue = "",
+      endValue = "",
+      minValue = "",
+      maxValue = "",
+      fillMissing = false,
+      clamp = false
+    } = options;
+
+    let start = startValue || "";
+    let end = endValue || "";
+
+    if (fillMissing) {
+      start = start || minValue || "";
+      end = end || maxValue || "";
+    }
+
+    if (clamp) {
+      return normalizeDateRangeValues(start, end, minValue, maxValue);
+    }
+
+    return { start, end };
+  }
+
   function aggregateRows(rows, filters = {}) {
     const modelNeedle = normalizeSpaces(filters.model || "").toLowerCase();
     const start = filters.start ?? null;
@@ -315,17 +366,21 @@
 
   const api = {
     aggregateRows,
+    clampDateInputValue,
     collectRowsFromDocument,
     dateInputToRange,
     formatDate,
     formatMoney,
     formatTokens,
+    isCompleteDateInput,
     mergeRows,
     normalizeSpaces,
+    normalizeDateRangeValues,
     parseCursorDate,
     parseMoney,
     parseNumber,
-    parseUsageRow
+    parseUsageRow,
+    resolveDateRangeControls
   };
 
   global.CursorUsage = api;

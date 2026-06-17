@@ -29,7 +29,7 @@
   }
 
   function setStatus(text, tone = "normal") {
-    const status = document.querySelector(`#${ROOT_ID} .cuv-status`);
+    const status = document.querySelector(`#${ROOT_ID} [data-cuv-status]`);
     if (status) {
       status.textContent = text;
       status.dataset.tone = tone;
@@ -88,6 +88,7 @@
 
   function getFilters() {
     const root = getRoot();
+    syncControls({ clamp: false });
     const range = Usage.dateInputToRange(
       root.querySelector("[data-cuv-start]")?.value,
       root.querySelector("[data-cuv-end]")?.value
@@ -109,12 +110,17 @@
     if (endInput) {
       endInput.value = end ? toDateInput(end) : "";
     }
+    syncControls({ clamp: true });
     render();
   }
 
   function setQuickRange(days) {
     if (!state.rows.length) {
       collectVisibleRows();
+    }
+    if (!state.rows.length) {
+      setStatus("Не нашел строк Usage на текущей странице.", "error");
+      return;
     }
 
     if (days === "all") {
@@ -123,13 +129,19 @@
       return;
     }
 
-    const latest = Math.max(...state.rows.map((row) => row.timestamp), Date.now());
+    const latest = Math.max(...state.rows.map((row) => row.timestamp));
     const start = latest - (days - 1) * 24 * 60 * 60 * 1000;
     setDateRange(start, latest);
   }
 
   function render() {
     const root = getRoot();
+    const elements = getPanelElements(root);
+    if (!elements) {
+      return;
+    }
+
+    syncControls({ clamp: false });
     const aggregate = Usage.aggregateRows(state.rows, getFilters());
     const groupsHtml = aggregate.groups.length
       ? aggregate.groups.map((group) => `
@@ -143,11 +155,85 @@
         `).join("")
       : `<tr><td colspan="5">Нет строк для выбранного периода.</td></tr>`;
 
-    root.querySelector("[data-cuv-total-rows]").textContent = aggregate.rows.toLocaleString("ru-RU");
-    root.querySelector("[data-cuv-total-tokens]").textContent = Usage.formatTokens(aggregate.tokens);
-    root.querySelector("[data-cuv-total-cost]").textContent = Usage.formatMoney(aggregate.cost);
-    root.querySelector("[data-cuv-table]").innerHTML = groupsHtml;
-    root.querySelector("[data-cuv-cache-count]").textContent = `${state.rows.length.toLocaleString("ru-RU")} строк в кэше`;
+    elements.totalRows.textContent = aggregate.rows.toLocaleString("ru-RU");
+    elements.totalTokens.textContent = Usage.formatTokens(aggregate.tokens);
+    elements.totalCost.textContent = Usage.formatMoney(aggregate.cost);
+    elements.table.innerHTML = groupsHtml;
+    elements.cacheCount.textContent = `${state.rows.length.toLocaleString("ru-RU")} строк в кэше`;
+  }
+
+  function getPanelElements(root = getRoot()) {
+    const elements = {
+      totalRows: root.querySelector("[data-cuv-total-rows]"),
+      totalTokens: root.querySelector("[data-cuv-total-tokens]"),
+      totalCost: root.querySelector("[data-cuv-total-cost]"),
+      table: root.querySelector("[data-cuv-table]"),
+      cacheCount: root.querySelector("[data-cuv-cache-count]")
+    };
+
+    return Object.values(elements).every(Boolean) ? elements : null;
+  }
+
+  function getDataBounds() {
+    const timestamps = state.rows.map((row) => row.timestamp).filter(Number.isFinite);
+    if (!timestamps.length) {
+      return null;
+    }
+    return {
+      min: Math.min(...timestamps),
+      max: Math.max(...timestamps),
+      minInput: toDateInput(Math.min(...timestamps)),
+      maxInput: toDateInput(Math.max(...timestamps))
+    };
+  }
+
+  function getModelList() {
+    return Array.from(new Set(state.rows.map((row) => row.model).filter(Boolean))).sort((a, b) => a.localeCompare(b));
+  }
+
+  function syncControls(options = {}) {
+    const { fillMissing = false, clamp = false } = options;
+    const root = document.getElementById(ROOT_ID);
+    if (!root) {
+      return;
+    }
+
+    const startInput = root.querySelector("[data-cuv-start]");
+    const endInput = root.querySelector("[data-cuv-end]");
+    const modelList = root.querySelector("[data-cuv-models]");
+    const bounds = getDataBounds();
+
+    if (modelList) {
+      const selected = root.querySelector("[data-cuv-model]")?.value || "";
+      modelList.innerHTML = getModelList()
+        .map((model) => `<option value="${escapeHtml(model)}"${model === selected ? " selected" : ""}></option>`)
+        .join("");
+    }
+
+    if (!bounds || !startInput || !endInput) {
+      return;
+    }
+
+    startInput.min = bounds.minInput;
+    startInput.max = bounds.maxInput;
+    endInput.min = bounds.minInput;
+    endInput.max = bounds.maxInput;
+
+    const resolved = Usage.resolveDateRangeControls({
+      startValue: startInput.value,
+      endValue: endInput.value,
+      minValue: bounds.minInput,
+      maxValue: bounds.maxInput,
+      fillMissing,
+      clamp
+    });
+    startInput.value = resolved.start;
+    endInput.value = resolved.end;
+  }
+
+  function commitDateInputs() {
+    syncControls({ clamp: true });
+    render();
   }
 
   function escapeHtml(value) {
@@ -160,14 +246,7 @@
   }
 
   function ensureDefaults() {
-    const root = getRoot();
-    const startInput = root.querySelector("[data-cuv-start]");
-    const endInput = root.querySelector("[data-cuv-end]");
-    if ((!startInput.value || !endInput.value) && state.rows.length) {
-      const timestamps = state.rows.map((row) => row.timestamp);
-      startInput.value = startInput.value || toDateInput(Math.min(...timestamps));
-      endInput.value = endInput.value || toDateInput(Math.max(...timestamps));
-    }
+    syncControls({ fillMissing: true, clamp: true });
   }
 
   async function openPanel() {
@@ -197,7 +276,8 @@
           </div>
           <div class="cuv-field cuv-field-wide">
             <label for="cuv-model">Модель</label>
-            <input id="cuv-model" data-cuv-model type="search" placeholder="Все модели">
+            <input id="cuv-model" data-cuv-model type="search" list="cuv-models" placeholder="Все модели">
+            <datalist id="cuv-models" data-cuv-models></datalist>
           </div>
         </div>
 
@@ -245,7 +325,10 @@
           </table>
         </div>
 
-        <div class="cuv-status" data-cuv-status><span data-cuv-cache-count>0 строк в кэше</span></div>
+        <div class="cuv-footer">
+          <span class="cuv-cache" data-cuv-cache-count>0 строк в кэше</span>
+          <span class="cuv-status" data-cuv-status></span>
+        </div>
       </section>
     `;
 
@@ -267,6 +350,10 @@
     });
     root.querySelectorAll("[data-cuv-start], [data-cuv-end], [data-cuv-model]").forEach((input) => {
       input.addEventListener("input", render);
+    });
+    root.querySelectorAll("[data-cuv-start], [data-cuv-end]").forEach((input) => {
+      input.addEventListener("change", commitDateInputs);
+      input.addEventListener("blur", commitDateInputs);
     });
     root.querySelectorAll("[data-cuv-days]").forEach((button) => {
       button.addEventListener("click", () => {
