@@ -1,0 +1,23 @@
+src/content.css
+  s_d538ecdabcf688::t_62ebcdaf26edb4 234-247
+src/content.js
+  s_d538ecdabcf688::t_9a94488b18e04e 32,335-338
+  s_d538ecdabcf688::t_b45e493fd89620 121-124
+  s_d538ecdabcf688::t_ff148b56b00b4a 91,113,132,139-144,158-243,256,286-287
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.5.8",
+  "base_commit_sha": "8448b3c5098c4f857819138b543e4391281d35ec",
+  "prompts": {},
+  "sessions": {
+    "s_d538ecdabcf688": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019ed453-7f1d-7a93-99dc-1ce4bc042324",
+        "model": "gpt-5.5"
+      },
+      "human_author": "Denis Popov <de.popov@luchi.ru>"
+    }
+  }
+}
