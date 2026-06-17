@@ -4,6 +4,10 @@
   if (!globalThis.CursorUsage) {
     return;
   }
+  if (globalThis.__cursorUsageViewerContentLoaded) {
+    return;
+  }
+  globalThis.__cursorUsageViewerContentLoaded = true;
 
   const Usage = globalThis.CursorUsage;
   const STORAGE_KEY = "cursorUsageViewerRows";
